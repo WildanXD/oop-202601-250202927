@@ -1,6 +1,11 @@
 package id.ac.upb.asetpinjam.jadwal;
 
+import id.ac.upb.asetpinjam.exception.KuotaHabisException;
+import id.ac.upb.asetpinjam.exception.PeminjamanBentrokException;
+import id.ac.upb.asetpinjam.model.Laptop;
 import id.ac.upb.asetpinjam.model.Peminjaman;
+import id.ac.upb.asetpinjam.model.StatusPeminjaman;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -93,7 +98,35 @@ public class JadwalPeminjaman {
      * Bentrok: PeminjamanBentrokException. Peminjam sudah memegang {@link #kuotaLaptop()} laptop yang
      * aktif (status DISETUJUI atau DIPINJAM) dan mengajukan laptop lagi: KuotaHabisException.
      */
+    /* @param baru data peminjaman yang diajukan
+     * @throws PeminjamanBentrokException jika waktu peminjaman bentrok untuk aset yang sama
+     * @throws KuotaHabisException jika peminjaman laptop melebihi kuota aktif peminjam
+     */
     public void ajukan(Peminjaman baru) {
-        throw new UnsupportedOperationException("TODO minggu 9: ajukan");
+        // 1. Validasi Bentrok Jadwal (Aturan 4)
+        if (bentrok(baru)) {
+            throw new PeminjamanBentrokException(baru.getAset().getKode());
+        }
+
+        // 2. Validasi Kuota Laptop Aktif (Aturan 5: HANYA DISETUJUI atau DIPINJAM)
+        if (baru.getAset() instanceof Laptop) {
+            String idPeminjam = baru.getPeminjam().id();
+
+            long jumlahAktif = daftar.stream()
+                    .filter(p -> p.getAset() instanceof Laptop)
+                    .filter(p -> p.getPeminjam().id().equals(idPeminjam))
+                    .filter(p -> p.getStatus() == StatusPeminjaman.DISETUJUI 
+                              || p.getStatus() == StatusPeminjaman.DIPINJAM)
+                    .count();
+
+            if (jumlahAktif >= this.kuotaLaptop) {
+                throw new KuotaHabisException(idPeminjam, this.kuotaLaptop);
+            }
+        }
+
+        // 3. Tambahkan ke daftar jika semua syarat lolos
+        daftar.add(baru);
     }
 }
+    
+
