@@ -72,6 +72,6 @@ CREATE TABLE IF NOT EXISTS peminjaman (
 
 ## HASIL
 
-![alt text](<Screenshot 2026-12-13 114140.png>) 
+![alt text](<HASIL/Screenshot 2026-12-13 114140.png>) 
 
-![alt text](<Screenshot 2026-12-13 114230.png>)
+![alt text](<HASIL/Screenshot 2026-12-13 114230.png>) 
