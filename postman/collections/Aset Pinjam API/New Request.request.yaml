@@ -1,17 +1,4 @@
 $kind: http-request
-url: http://localhost:8080/api/aset
-method: POST
-body:
-  type: json
-  content: "{\r
-
-    \  \"jenis\": \"RUANG\",\r
-
-    \  \"kode\": \"R-101\",\r
-
-    \  \"nama\": \"Lab OOP\",\r
-
-    \  \"kapasitas\": 40\r
-
-    }"
+url: ""
+method: GET
 order: 1000
